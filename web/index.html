@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NafasiAlert</title><style>
+:root{--bg:#fff;--ink:#14213d;--act:#0b6e4f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101826;--ink:#e8edf5;--act:#3fbf93;color-scheme:dark}}
+body{font:1rem/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:34rem;margin:auto;padding:1.25rem}
+h1{font-size:2rem;border-bottom:6px solid var(--act)}label{display:block;margin:.8rem 0}
+input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:.6rem;font:inherit}
+button{font:inherit;padding:.6rem 1rem;margin:.3rem 0;background:var(--act);color:var(--bg);border:0;border-radius:4px}a{color:var(--act)}
+</style></head><body>
+<h1>NafasiAlert</h1><p>Attachment openings, sent to you. Free for students. Never pay to apply.</p>
+<p id="msg" role="status"></p>
+<p id="signin">New here? Fill in everything. Returning? Enter your email only.</p>
+<label id="emailrow">Email <input id="email" type="email"></label>
+<label>Full name <input id="full_name" autocomplete="name"></label>
+<label>Course of study <input id="courses" placeholder="BSc Applied Computer Science"></label>
+<label>Area of interest <input id="interest" placeholder="Software development"></label>
+<label>Industry <input id="industry" placeholder="Technology, Education"></label>
+<label><input id="email_ok" type="checkbox"> Also send alerts by email</label>
+<label><input id="consent" type="checkbox"> I am 18 or older and agree to the <a href="privacy.html">privacy notice</a></label>
+<div id="out"><button id="login">Email me a sign-in link</button></div>
+<div id="in" hidden><button id="save">Save and continue</button> <a href="home.html">Home</a><br>
+<button id="logout">Sign out</button> <button id="remove">Delete my account</button></div>
+<p><a href="privacy.html">Privacy notice</a></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
