@@ -17,6 +17,10 @@ article{background:var(--card);border:1px solid var(--line);border-left:8px soli
 article:nth-of-type(even){border-left-color:var(--b)}
 article h2{margin:0 0 .25rem;font-size:1.25rem}article p{white-space:pre-line;margin:.5rem 0}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+html{overflow-x:clip}
+footer{background:#000;color:#fff;width:100vw;box-sizing:border-box;margin:2.5rem 0 -1.25rem calc(50% - 50vw);padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom,0px));border-top:5px solid #f59e0b;display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center}
+footer strong{font-size:1.3rem}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem}
+footer a{color:#fbbf24}footer small{color:#cbd5e1}
 </style></head><body>
 <h1 id="hello">NafasiAlert</h1><p><a href="index.html#edit">My profile</a></p>
 <button id="notify">Enable notifications</button>
@@ -24,5 +28,10 @@ article h2{margin:0 0 .25rem;font-size:1.25rem}article p{white-space:pre-line;ma
 <input id="search" type="search" placeholder="Search company, role, location or course" aria-label="Search">
 <div id="list"></div>
 <p>Check every advert with the company. Never pay to apply.</p>
+<footer>
+<strong>NafasiAlert</strong><span>Attachment openings, sent to you.</span>
+<nav><a href="home.html">Home</a> <a href="index.html#edit">My profile</a> <a href="privacy.html">Privacy notice</a> <a href="mailto:wendowilliam7@gmail.com">Contact us</a></nav>
+<small>Free for students. Not an employment agency. Never pay to apply.<br>&copy; 2026 Wendo</small>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script><script src="app.js"></script></body></html>

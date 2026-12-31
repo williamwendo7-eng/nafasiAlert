@@ -31,7 +31,14 @@ def get(url):
     return r.text
 
 def links(src):
-    if src["type"] == "rss":
+    if src["type"] == "search":
+        r = requests.post("https://api.tavily.com/search", timeout=30,
+          headers={"Authorization": f"Bearer {E['TAVILY_API_KEY']}"},
+          json={"query": src["query"], "max_results": 10, "search_depth": "basic",
+                "exclude_domains": ["linkedin.com", "facebook.com", "instagram.com", "x.com"]})
+        r.raise_for_status()
+        yield from (x["url"] for x in r.json()["results"])
+    elif src["type"] == "rss":
         for e in feedparser.parse(get(src["url"])).entries:
             if WORDS.search(e.title + e.get("summary", "")): yield e.link
     else:
@@ -56,7 +63,7 @@ def extract(text):
     return json.loads(r.json()["choices"][0]["message"]["content"])
 
 def collect():
-    budget = int(E.get("MAX_PAGES", "20"))
+    budget = int(E.get("MAX_PAGES", "12"))
     for src in json.loads(Path(__file__).with_name("sources.json").read_text()):
         try:
             for url in dict.fromkeys(links(src)):
@@ -76,7 +83,7 @@ def collect():
                         db.table("openings").upsert(row, on_conflict="url").execute()
                     db.table("seen_pages").upsert({"url": url}).execute()
                 except Exception as ex: print("page failed:", url, ex)
-        except Exception as ex: print("source failed:", src["url"], ex)
+        except Exception as ex: print("source failed:", src.get("url") or src.get("query"), ex)
 
 def matches(p, o):
     hay = f"{o['role']} {o['courses']}".lower()
