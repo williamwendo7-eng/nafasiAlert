@@ -1,12 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home | NafasiAlert</title><style>
-:root{--bg:#fff;--ink:#14213d;--act:#0b6e4f;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#101826;--ink:#e8edf5;--act:#3fbf93;color-scheme:dark}}
-body{font:1rem/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:42rem;margin:auto;padding:1.25rem}
-h1{font-size:2rem;border-bottom:6px solid var(--act)}label{display:block;margin:.8rem 0}
-input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:.6rem;font:inherit}
-button{font:inherit;padding:.6rem 1rem;margin:.3rem 0;background:var(--act);color:var(--bg);border:0;border-radius:4px}a{color:var(--act)}
-article{border:1px solid var(--act);border-radius:6px;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}article p{white-space:pre-line}
+:root{--bg:#f3f6ff;--card:#fff;--ink:#18213f;--line:#d5dcf2;--a:#4338ca;--b:#0f766e;--sun:#f59e0b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1228;--card:#1a1f3d;--ink:#eef0ff;--line:#353c6b;color-scheme:dark}}
+body{font:1rem/1.55 system-ui,sans-serif;color:var(--ink);max-width:42rem;margin:auto;padding:1.25rem;min-height:100vh;
+ background:radial-gradient(circle at 0 0,#8b5cf644,transparent 24rem),radial-gradient(circle at 100% 35%,#14b8a640,transparent 22rem),var(--bg)}
+h1{color:#fff;background:linear-gradient(120deg,var(--a),var(--b));border-radius:18px;padding:1.4rem;margin:.5rem 0 1rem;border-bottom:6px solid var(--sun)}
+label{display:block;margin:.8rem 0;font-weight:600}
+input:not([type=checkbox]){width:100%;box-sizing:border-box;margin-top:.25rem;padding:.75rem;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px}
+input:focus{outline:3px solid var(--sun)}
+button{font:inherit;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--a),var(--b));border:0;border-radius:999px;padding:.7rem 1.3rem;margin:.3rem 0;cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+#remove{background:#b42318}
+a{color:var(--a);font-weight:600}
+@media(prefers-color-scheme:dark){a{color:#a5b4fc}}
+article{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--sun);border-radius:14px;padding:1rem 1.25rem;margin:1.2rem 0;box-shadow:0 8px 22px #312e8122;overflow-wrap:anywhere}
+article:nth-of-type(even){border-left-color:var(--b)}
+article h2{margin:0 0 .25rem;font-size:1.25rem}article p{white-space:pre-line;margin:.5rem 0}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body>
 <h1 id="hello">NafasiAlert</h1><p><a href="index.html#edit">My profile</a></p>
 <button id="notify">Enable notifications</button>
